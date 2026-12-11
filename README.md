@@ -4,7 +4,7 @@
 
 `baton-jira-datacenter` is a connector for jira-datacenter built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the jira-datacenter API to sync data about users and roles.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -43,13 +43,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_ACCESS_TOKEN=access_token -e BATON_INSTANCE_URL=instance_url public.ecr.aws/conductorone/baton-jira-datacenter:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-jira-datacenter/cmd/baton-jira-datacenter@main
 
 BATON_ACCESS_TOKEN=access_token BATON_INSTANCE_URL=instance_url
